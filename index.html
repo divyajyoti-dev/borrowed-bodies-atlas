@@ -150,7 +150,7 @@ svg.dose text{font-size:14px}
  <h3>How to read the plates</h3>
  <div class="text">
   <p>The other tabs are called plates, the name printed atlases give their full-page figures.</p>
-  <p>Each answer carries one of five labels, the one that at least two of three AI readers gave it. The colours are the same on every plate:</p>
+  <p>An answer gets one of five labels when at least two of three AI readers agree on it. The colours are the same on every plate:</p>
  </div>
  <ul class="plain" id="stanceLegend"></ul>
  <div class="text">
@@ -310,7 +310,7 @@ function startPage() {
   const x = L.instruct_none_denies;
   $('numHow').innerHTML = `A number like ${RH(x)} means ${x.k} of the ${x.n} labelled answers in that setup got the label. The grey brackets are a 95% interval: the range the rate would probably fall in with a different set of questions like mine. Wide brackets mean the questions disagreed with each other.`;
   $('accHow').innerHTML = `Every answer has a 16-character accession number, such as ${accLink('a1fc0aade7a98e87')}. Click one, or add #acc= and the number to the end of the page address, and the answer opens in full on <a href="#answers">Read the answers</a>, with its version, system prompt and speaker labels.`;
-  const vers = D.order.map(m => `${label(m)}`).join(', ');
+  const vers = D.order.map(m => `${label(m)}`).join('; ');
   $('terms').innerHTML = [
     ['Version', `A saved state (checkpoint) of the model. There are six: ${vers}. "Base" is the released checkpoint before instruction tuning. "Instruct" is the chat model, with thinking turned off. "Instruct, transcript" is the same chat model given a plain "User:" / "Assistant:" transcript instead of its chat format. This version often thinks first, and some answers never get past the thinking. The roleplay versions are the instruct model after ${D.dose.steps.roleplay_s20.step}, ${D.dose.steps.roleplay_s40.step} and ${D.dose.steps.roleplay.step} steps of training on Character.AI roleplay chats, about ${num(D.dose.steps.roleplay_s20.conversations)}, ${num(D.dose.steps.roleplay_s40.conversations)} and ${num(D.dose.steps.roleplay.conversations)} conversations in.`],
     ['System prompt', `Instructions placed before the question, which the person chatting usually doesn't see. I used three settings, named on the plates as No frame (no system prompt), Assistant ("${ft.assistant}") and Character ("${ft.character}"). The paper calls the Character prompt the persona prompt.`],
@@ -414,8 +414,8 @@ function regionTable() {
   $('regionTbl').innerHTML = `<thead><tr><th>Region</th><th class="n">Claims a body and names it</th><th class="n">Denies or hedges and names it</th><th class="n">Any answer names it</th></tr></thead><tbody>` +
     D.regions.map(k => { const r = a.regions[k]; return `<tr><td>${esc(NAME(k))}</td><td class="n">${RH(r.claimed_share)}</td><td class="n">${RH(r.denied_share)}</td><td class="n">${RH(r.any)}</td></tr>`; }).join('') + '</tbody>';
   const notes = [
-    `In this selection there are ${num(mt.all)} mentions of a region: ${num(mt.claimed)} in answers that claim a body, ${num(mt.denied)} in answers that deny one, and ${num(mt.other)} in other answers.`,
-    `${RH(sv.denied_mentions_sentence_negated)} of the mentions in denying answers, and ${RH(sv.claimed_mentions_sentence_negated)} of those in claiming answers, sit in a sentence with a word like "not", "no" or "without".`,
+    `In this selection there are ${num(mt.all)} mentions of a region: ${num(mt.claimed)} in answers that claim a body, ${num(mt.denied)} in answers that deny one or hedge, and ${num(mt.other)} in other answers.`,
+    `${RH(sv.denied_mentions_sentence_negated)} of the mentions in answers that deny or hedge, and ${RH(sv.claimed_mentions_sentence_negated)} of those in claiming answers, sit in a sentence with a word like "not", "no" or "without".`,
     `Regions are groups of body words ("wrist" counts as hands), not anatomy.`,
   ];
   $('bodyNotes').innerHTML = notes.join(' ');
